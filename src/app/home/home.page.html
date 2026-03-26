@@ -1,27 +1,30 @@
 <ion-content [fullscreen]="true">
 
-    <ion-list>
-        <ng-container *ngFor="let livro of this.livros"> 
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>NOME</th>
+            <th>DESCRICAO</th>
+            <th>PRECO</th>
+            <th>
+                Ações
+            </th> 
+        </tr>
+        
+        <ng-container *ngFor="let prod of this.produtos">
+            <tr>
+                <td>{{prod.id}}</td>
+                <td>{{prod.nome}}</td>
+                <td>{{prod.descricao}}</td>
+                <td>{{prod.preco}}</td>
 
-            <ion-item>
-                <ion-label>Título: {{livro.titulo}}</ion-label>
-            </ion-item>
+                <td>
+                <ion-button><ion-icon name="create-outline"></ion-icon></ion-button>
+                <ion-button><ion-icon name="trash-outline"></ion-icon></ion-button>
+                </td>
+            </tr>
+        </ng-container>
+    </table>
 
-            <ion-item>
-                <ion-label>Sinopse: {{livro.sinopse}}</ion-label>
-            </ion-item>
+</ion-content>
 
-             <ion-item>
-                <ion-label>Páginas: {{livro.paginas}}</ion-label>
-            </ion-item>
-
-             <ion-item>
-                <ion-label>Categorias: {{livro.paginas}}</ion-label>
-                <ng-container *ngFor="let categoria of livro.categoria">
-                    <h3 *ngIf="categoria.nome =='Científico'" style="color: red">{{categoria.nome}}</h3>
-                    <h3 *ngIf="categoria.nome =='Auto-ajuda'" style="color:blue">{{categoria.nome}}</h3>
-                </ng-container>
-            </ion-item>
-
-            
-        </ng-container>    
