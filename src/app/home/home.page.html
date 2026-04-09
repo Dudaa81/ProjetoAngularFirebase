@@ -1,30 +1,35 @@
 <ion-content [fullscreen]="true">
 
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>NOME</th>
-            <th>DESCRICAO</th>
-            <th>PRECO</th>
-            <th>
-                Ações
-            </th> 
-        </tr>
-        
-        <ng-container *ngFor="let prod of this.produtos">
-            <tr>
-                <td>{{prod.id}}</td>
-                <td>{{prod.nome}}</td>
-                <td>{{prod.descricao}}</td>
-                <td>{{prod.preco}}</td>
-
-                <td>
-                <ion-button><ion-icon name="create-outline"></ion-icon></ion-button>
-                <ion-button><ion-icon name="trash-outline"></ion-icon></ion-button>
-                </td>
-            </tr>
-        </ng-container>
-    </table>
+    <ion-row class="ion-justify-content-center">
+        <ion-col size="4">
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Cadastro de Veículos</ion-card-title>
+                </ion-card-header>
+                <ion-card-content>
+                    <ion-input [(ngModel)]="this.veiculo.modelo" label="Modelo" labelPlacement="stacked"></ion-input>
+                    <ion-input [(ngModel)]="this.veiculo.marca" label ="Marca" labelPlacement="stacked"></ion-input>
+                    <ion-input [(ngModel)]="this.veiculo.cor" label="Cor" labelPlacement="stacked"></ion-input>
+                    <ion-button color="primary" fill="outline" (click)="adicionar()">Adiconar</ion-button>
+                </ion-card-content> 
+            </ion-card>
+        </ion-col>
+        <ion-col size="4">
+            <ion-card>
+                <ion-card-header>
+                    <ion-card-title>Lista de Veiculos</ion-card-title>
+                    <ion-card-content>
+                        <ng-container *ngFor="let veiculo of this.veiculos">
+                            <ion-item>{{veiculo.modelo}}</ion-item>
+                            <ion-item>{{veiculo.marca}}</ion-item>
+                            <ion-item>{{veiculo.cor}}</ion-item>
+                        </ng-container>
+                    </ion-card-content>
+                </ion-card-header>
+            </ion-card>
+        </ion-col>
+    </ion-row>
+   
 
 </ion-content>
 
